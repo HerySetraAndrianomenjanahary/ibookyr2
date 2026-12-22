@@ -1,0 +1,28 @@
+{
+  "title": "Jesus of Nazareth Manga",
+  "slug": "jesus",
+  "figure": "Jesus of Nazareth",
+  "era": "First-century Judea",
+  "tomes": 10,
+  "subtitle": "The Gospel",
+  "language": "English",
+  "formats": [
+    "print",
+    "kdp",
+    "epub",
+    "pdf",
+    "box"
+  ],
+  "pricePrint": 42,
+  "priceEbook": 8.99,
+  "boxPrice": 56,
+  "currency": "USD",
+  "kdpUrl": null,
+  "ebookCheckoutUrl": null,
+  "localOrderNote": "Printed to order in Madagascar. Delivery cost and timing are confirmed before payment.",
+  "coverImage": "/covers/jesus.jpg",
+  "publishDate": "2026-04-01",
+  "featured": true,
+  "trim": "6 × 9 in",
+  "paper": "Cream, 80 gsm"
+}

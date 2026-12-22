@@ -1,0 +1,28 @@
+{
+  "title": "Napoleon Manga",
+  "slug": "napoleon",
+  "figure": "Napoleon",
+  "era": "Napoleonic France · Napoleon Bonaparte",
+  "tomes": 8,
+  "subtitle": "The Rise & Fall",
+  "language": "English",
+  "formats": [
+    "print",
+    "kdp",
+    "epub",
+    "pdf",
+    "box"
+  ],
+  "pricePrint": 34,
+  "priceEbook": 7.99,
+  "boxPrice": 46,
+  "currency": "USD",
+  "kdpUrl": null,
+  "ebookCheckoutUrl": null,
+  "localOrderNote": "Printed to order in Madagascar. Delivery cost and timing are confirmed before payment.",
+  "coverImage": "/covers/napoleon.jpg",
+  "publishDate": "2026-02-01",
+  "featured": true,
+  "trim": "6 × 9 in",
+  "paper": "Cream, 80 gsm"
+}

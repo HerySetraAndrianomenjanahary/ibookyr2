@@ -1,0 +1,84 @@
+---
+import { getCollection } from 'astro:content';
+import { existsSync } from 'node:fs';
+import { catalogMarkup } from '../render';
+import '../styles/global.css';
+
+const books = (await getCollection('editions')).map(e => e.data)
+  .sort((a,b) => Number(b.featured) - Number(a.featured) || b.publishDate.localeCompare(a.publishDate));
+const slugs = new Set<string>();
+for (const book of books) {
+  if (slugs.has(book.slug)) throw new Error('Duplicate slug ' + book.slug);
+  if (!existsSync('public' + book.coverImage)) throw new Error('Missing cover ' + book.coverImage);
+  slugs.add(book.slug);
+}
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>iBooky — Historical Legends in Ink</title>
+  <meta name="description" content="Discover original historical manga and illustrated biographies from iBooky. Explore local print editions, Amazon paperbacks, EPUB and PDF." />
+  <link rel="icon" href="/favicon.svg" />
+</head>
+<body class="bg-canvas text-ink" data-books={JSON.stringify(books)}>
+  <header>
+    <div class="wrap bar">
+      <a class="logo" href="/">iBooky</a>
+      <nav id="nav" aria-label="Main">
+        <a href="#catalog">Catalog</a>
+        <button data-info="formats">Formats</button>
+        <button data-info="series">Series</button>
+        <button data-info="delivery">Print-on-Demand</button>
+        <button data-info="about">About</button>
+      </nav>
+      <label class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7.4"/><path d="m16 16 6 6"/></svg>
+        <input type="search" id="query" aria-label="Search by title, figure, era or language" placeholder="Search archives…" />
+      </label>
+      <button id="bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16l1 15H3L4 7ZM8 9V6a4 4 0 0 1 8 0v3"/></svg>Bag (<span id="count">0</span>)</button>
+      <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M1 7h22M1 17h22"/></svg></button>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <p class="eyebrow">The historical manga archive &amp; print-on-demand library</p>
+        <h1>Historical<br />Legends in Ink</h1>
+        <p class="intro">Original historical manga and illustrated biographies. Printed on demand and delivered locally, or available instantly for your e-reader.</p>
+        <div class="actions">
+          <button class="pill primary" data-jump="print">[ Print &amp; Local Delivery ] <span aria-hidden="true">→</span></button>
+          <button class="pill" data-jump="digital">[ Instant eBook: EPUB / PDF ]</button>
+          <aside>Madagascar <i>/</i> Monthly releases <i>/</i> Print &amp; Digital</aside>
+        </div>
+      </div>
+    </section>
+    <section class="wrap" id="catalog" aria-label="Catalog">
+      <Fragment set:html={catalogMarkup(books)} />
+      <div id="empty" hidden><h2>No matching editions</h2><button class="pill" data-jump="all">Clear search and filters</button></div>
+      <noscript>Enable JavaScript to search, choose formats and use your bag.</noscript>
+    </section>
+  </main>
+  <footer class="wrap"><a class="logo" href="/">iBooky</a><a href="#">Back to top ↑</a></footer>
+  <dialog aria-labelledby="heading">
+    <div class="drawer-head"><h2 id="heading"></h2><button id="close" aria-label="Close" autofocus>×</button></div>
+    <div id="panel"></div>
+  </dialog>
+  <template id="formats">
+    <h3>Local print &amp; delivery</h3><p>Order a paper edition for delivery in Madagascar. Select titles also come in an archival box.</p>
+    <h3>Amazon KDP</h3><p>Amazon handles international paperback orders, pricing and shipping for listed editions.</p>
+    <h3>EPUB</h3><p>Read on compatible e-readers and mobile reading apps.</p>
+    <h3>PDF</h3><p>Preserve each page’s original composition on tablets and desktops.</p>
+  </template>
+  <template id="delivery">
+    <p>We print each local edition to order in Madagascar.</p>
+    <h3>How it works</h3><p>Choose a title and select Local Print &amp; Delivery. Add your copies to the bag, then use the local order link when available. We confirm your delivery address, timing and shipping fee before payment.</p>
+  </template>
+  <template id="about">
+    <p>iBooky is an independent historical manga library based in Madagascar. Our illustrated biographies follow the lives of rulers, soldiers and spiritual figures, one tome at a time.</p>
+    <h3>The archive</h3><p>Explore new releases each month, collect printed volumes or take a digital edition with you.</p>
+  </template>
+  <script src="../store.ts"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "title": "King David Manga",
+  "slug": "david",
+  "figure": "King David",
+  "era": "Ancient Israel",
+  "tomes": 4,
+  "subtitle": "The Shepherd King",
+  "language": "English",
+  "formats": [
+    "print",
+    "kdp",
+    "epub",
+    "pdf"
+  ],
+  "pricePrint": 22,
+  "priceEbook": 5.99,
+  "currency": "USD",
+  "kdpUrl": null,
+  "ebookCheckoutUrl": null,
+  "localOrderNote": "Printed to order in Madagascar. Delivery cost and timing are confirmed before payment.",
+  "coverImage": "/covers/david.jpg",
+  "publishDate": "2026-01-01",
+  "featured": true,
+  "trim": "6 × 9 in",
+  "paper": "Cream, 80 gsm"
+}
